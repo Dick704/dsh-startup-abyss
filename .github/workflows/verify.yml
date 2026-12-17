@@ -37,3 +37,22 @@ jobs:
           python -I tools/pack.py --check
       - name: Native installer and rollback with both DSH loaders
         run: python -I tests/portable.py
+  linux-web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify Web archive and install DSH CLI in a temporary directory
+        run: |
+          python3 -I tools/web_package.py --check
+          npm install --prefix "$RUNNER_TEMP/web-fixture" --no-fund --no-audit --ignore-scripts @deepseek-ai/dsh@0.3.0-rc.4 pnpm@11.28.5
+      - name: Exercise DSH Web plugin manager on Linux
+        run: |
+          export PATH="$RUNNER_TEMP/web-fixture/node_modules/.bin:$PATH"
+          python3 -I tests/web_cli.py

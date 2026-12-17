@@ -56,9 +56,15 @@ def check(tmp,build):
     def python(*args):
         return run(sys.executable,'-I','-B','-X','utf8',pkg/'tools/install.py',*args)
     if WIN:
-        run('powershell.exe','-NoProfile','-NonInteractive','-Command',
-            "$ErrorActionPreference='Stop'; Expand-Archive -LiteralPath $env:ABYSS_ZIP -DestinationPath $env:ABYSS_DEST",
-            more={'ABYSS_ZIP':str(ZIP),'ABYSS_DEST':str(dest)})
+        # Avoid mixing the runner's PowerShell 7 Archive module and Windows PowerShell 5.1.
+        if build=='host':
+            run('powershell.exe','-NoProfile','-NonInteractive','-Command',
+                "$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; "
+                "[System.IO.Compression.ZipFile]::ExtractToDirectory($env:ABYSS_ZIP,$env:ABYSS_DEST)",
+                more={'ABYSS_ZIP':str(ZIP),'ABYSS_DEST':str(dest)})
+        else:
+            dest.mkdir()
+            run(Path(os.environ['SystemRoot'])/'System32/tar.exe','-xf',ZIP,cwd=dest)
     elif MAC:
         run('/usr/bin/ditto','-x','-k',ZIP,dest)
     else:
