@@ -1,0 +1,10 @@
+node_modules/
+**/__pycache__/
+.DS_Store
+*.pyc
+review/
+*.log
+.env*
+.dsh/
+lib/splash.js
+lib/assets/abyss.html

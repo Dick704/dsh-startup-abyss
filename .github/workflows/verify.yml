@@ -1,0 +1,39 @@
+name: ABYSS R21 installer
+on:
+  push:
+    branches: [main, candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    env:
+      PYTHONUTF8: "1"
+      ABYSS_NO_PAUSE: "1"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned test loaders without lifecycle scripts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --prefix tests/host
+          npm ci --ignore-scripts --no-audit --no-fund --prefix tests/host4
+      - name: Rebuild and compare the exact archive
+        run: |
+          python -I tools/build.py
+          python -I tools/pack.py --check
+      - name: Native installer and rollback with both DSH loaders
+        run: python -I tests/portable.py

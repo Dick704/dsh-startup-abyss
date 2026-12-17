@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; media-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; base-uri 'none'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DSH · ABYSS / R21 · Interactive Startup</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#00060a;color:#deeff8;font-family:-apple-system,system-ui,sans-serif}
+body{display:grid;place-items:center}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;user-select:none}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%}button{z-index:2;position:absolute;cursor:pointer;background:none;border:0;color:inherit;padding:0;touch-action:manipulation}
+#disc{left:46.953125%;top:53.8981481481%;width:13.0208333333%;height:23.1481481481%;border-radius:50%;clip-path:circle(50%)}
+#disc:disabled{cursor:default;pointer-events:none}
+#disc:focus-visible{box-shadow:inset 0 0 0 1.8px #95ebff;outline:none}
+#again{right:5.4%;top:2.45%;width:5.6%;height:3.8%;font:500 min(.87vw,1.54vh)/1 -apple-system,system-ui,sans-serif;letter-spacing:.065em;color:#f2c07c;opacity:.88;border:1px solid #f2c07c4a;border-radius:100px;background:#ce914410}
+#again:hover,#again:focus-visible{opacity:1}
+#status{position:absolute;overflow:hidden;height:1px;width:1px;clip-path:inset(50%)}#error{position:absolute;left:10%;top:42%;max-width:76%}
+
+.zone{touch-action:none;outline-offset:4px;border-radius:6px}
+.zone:focus-visible{outline:2px solid #f3c17d}
+.zone[data-name="orbit"]{border-radius:50%;cursor:grab;clip-path:circle(50%)}
+.zone[data-name="orbit"]:active{cursor:grabbing}
+#stage[data-pass="true"]{cursor:none}
+#stage[data-pass="true"] button{cursor:inherit}
+</style></head>
+<body><div id="stage"><canvas id="film" width="1920" height="1080" aria-label="DeepSeek holographic startup"></canvas><canvas id="sequence" width="1920" height="1080" style="opacity:0" aria-hidden="true"></canvas>
+<button type="button" id="disc" aria-label="Click the chest disc to wake" disabled></button>
+<div id="controls"></div>
+<button type="button" id="again" aria-label="Replay" title="Replay (R)" hidden>↻ Replay</button>
+<span id="status" role="status"></span><div id="error"></div></div>
+<script>
+"use strict";
+@@GUEST@@
+const asset=@@DATA@@;
+@@APP@@</script></body></html>
