@@ -2,9 +2,13 @@
 
 DeepSeek Harness 桌面版的非官方交互式启动插件。动画、声音和仪表在本地运行，设备状态、温度和英文回复均为模拟演示。插件不读取对话内容，不调用模型或麦克风。
 
-## 跨平台安装候选版 RC2
+## 下载 · R21 RC2 公开候选版
 
-仓库内请选择 **dist/ABYSS-R21-RC2.zip** 并核对同目录的 SHA256SUMS.txt。源代码目录用于构建。下载后请先阅读[安装与恢复](INSTALL.md)。本候选包限内部评测，请勿公开分发包内素材。
+[桌面安装包 ZIP](https://github.com/Dick704/dsh-startup-abyss/releases/download/r21-rc2/ABYSS-R21-RC2.zip) · [Web 插件 TGZ](https://github.com/Dick704/dsh-startup-abyss/releases/download/r21-rc2/ABYSS-R21-Web-RC2.tgz) · [Release 与校验文件](https://github.com/Dick704/dsh-startup-abyss/releases/tag/r21-rc2)
+
+**桌面版**先打开一次 DeepSeek Harness，进入工作台后完全退出。完整解压 ZIP，按下表选择安装入口。重新打开宿主后点击胸盘唤醒，按 Esc 可跳过。卸载与故障处理请看[安装说明](INSTALL.md)。
+
+**Web 版**适合使用 dsh web 的用户，尤其是 Linux 用户。请保留下载的 TGZ 并按 [Web 安装说明](https://github.com/Dick704/dsh-startup-abyss/blob/r21-rc2/dist/README.md) 操作。GitHub 自动生成的 Source code 压缩包供开发使用。
 
 | 目标环境 | 入口 | 支持范围 |
 | --- | --- | --- |
@@ -12,7 +16,7 @@ DeepSeek Harness 桌面版的非官方交互式启动插件。动画、声音和
 | macOS Apple 芯片 | Install.command | 已初始化 DeepSeek Harness 桌面配置 |
 | Linux x64 | Install.sh | 实验支持，需要兼容桌面测试版和 Python 3.9+ |
 
-安装回归使用两个版本的官方加载器（0.3.0-rc.2、0.3.0-rc.4），覆盖安装、加载和恢复。桌面端下载、系统签名验证、GPU 渲染和音频还需要在目标设备上验收。仓库 Actions 页面记录各版本测试结果。
+安装回归使用两个版本的官方加载器（0.3.0-rc.2、0.3.0-rc.4），覆盖安装、加载和恢复。桌面端下载、系统签名验证、GPU 渲染和音频还需要在目标设备上验收。[查看自动化测试记录](https://github.com/Dick704/dsh-startup-abyss/actions/workflows/verify.yml)。本版本尚未签名或公证，如遇安全拦截，请勿关闭系统安全保护。
 
 ## 三种启动模式
 
@@ -42,14 +46,15 @@ M 静音，F 全屏，R 从头播放，Esc 跳过。全屏时 Esc 可能先退�
 ```sh
 python3 -I tools/build.py
 python3 -I tools/pack.py --check
+python3 -I tools/web_package.py --check
 node tests/smoke.mjs
 npm ci --ignore-scripts --prefix tests/host
 npm ci --ignore-scripts --prefix tests/host4
 python3 -I tests/portable.py
 ```
 
-修改源码后运行构建命令，再用 `python3 -I tools/pack.py` 重建 ZIP 和校验清单。只有完整发行包中的脚本可以直接安装。源码和素材无需复制到用户配置。
+修改源码后运行构建命令，再依次用 `python3 -I tools/pack.py` 和 `python3 -I tools/web_package.py` 重建 ZIP、TGZ 和校验清单。只有完整发行包中的脚本可以直接安装。源码和素材无需复制到用户配置。
 
 ## 许可
 
-源代码采用 [MIT](LICENSE)，保留 QIFANAI 的版权声明。素材及标志另计。请阅读 [第三方说明](THIRD-PARTY-NOTICES.md)。本项目由社区独立制作，未获 DeepSeek 官方背书。
+源代码采用 [MIT](LICENSE)，保留 QIFANAI 的版权声明。图像、标志、音乐、音效与合成对白不在代码许可范围内，请勿未经授权再分发。请阅读 [第三方说明](THIRD-PARTY-NOTICES.md)。本项目由社区独立制作，未获 DeepSeek 官方背书。
